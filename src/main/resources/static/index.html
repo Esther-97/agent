@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>聊天</title>
+</head>
+<body>
+<input id="q" value="用三句话介绍JVM" style="width:300px" />
+<button onclick="start()">发送</button>
+<pre id="out" style="white-space:pre-wrap;"></pre>
+<script>
+    function start() {
+        const out = document.getElementById('out');
+        out.textContent = '';
+        const q = encodeURIComponent(document.getElementById('q').value);
+        const es = new EventSource('/chat/stream?prompt=' + q);
+        es.addEventListener('message', e => out.textContent += e.data);
+        es.addEventListener('done', () => es.close());
+        es.onerror = () => es.close();
+    }
+</script>
+</body>
+</html>
