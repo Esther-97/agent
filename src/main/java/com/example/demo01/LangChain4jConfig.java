@@ -5,6 +5,7 @@ import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 import dev.langchain4j.service.AiServices;
+import dev.langchain4j.service.tool.ToolProvider;
 import dev.langchain4j.store.memory.chat.ChatMemoryStore;
 import dev.langchain4j.store.memory.chat.InMemoryChatMemoryStore;
 import org.springframework.beans.factory.annotation.Value;
@@ -40,7 +41,8 @@ public class LangChain4jConfig {
             ChatModel chatModel,
             ChatMemoryStore chatMemoryStore,
             OrderTools orderTools,
-            KnowledgeTools knowledgeTools) {
+            KnowledgeTools knowledgeTools,
+            ToolProvider mcpToolProvider) {
 
         ChatMemoryProvider memoryProvider = memoryId -> MessageWindowChatMemory.builder()
                 .id(memoryId)
@@ -52,6 +54,7 @@ public class LangChain4jConfig {
                 .chatModel(chatModel)
                 .chatMemoryProvider(memoryProvider)
                 .tools(orderTools, knowledgeTools)
+                .toolProvider(mcpToolProvider)
                 .build();
     }
 }
